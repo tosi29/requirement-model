@@ -353,6 +353,15 @@ EVIDENCE_EXPLAIN = Reference(
     url="https://github.com/tosi29/requirement-model/blob/main/tests/test_plan_explain.py",
     note="影響探索・explain・plan のテスト。",
 )
+EVIDENCE_PROPERTIES = Reference(
+    title="tests/test_properties.py",
+    url="https://github.com/tosi29/requirement-model/blob/main/tests/test_properties.py",
+    note=(
+        "Hypothesis でランダムに生成した要求グラフについて、宣言順の非依存性・"
+        "影響範囲の対称性・閉路と孤立 FR の素朴な別実装との一致・抑制の非干渉性を"
+        "検証するテスト。"
+    ),
+)
 EVIDENCE_DOC = Reference(
     title="tests/test_doc.py",
     url="https://github.com/tosi29/requirement-model/blob/main/tests/test_doc.py",
@@ -512,7 +521,7 @@ FR_EDGE_RULES = FunctionalRequirement(
     source=[SRC_SPEC, SRC_IREB],
     status="implemented",
     realized_by=[PR_INITIAL],
-    evidence=[EVIDENCE_VALIDATE],
+    evidence=[EVIDENCE_VALIDATE, EVIDENCE_PROPERTIES],
     acceptance_criteria=[
         "Constraint から Goal へ張ったエッジは structure.edge_type として報告される",
         "存在しない id への参照は structure.dangling_ref として報告される",
@@ -529,7 +538,7 @@ FR_ORPHAN = FunctionalRequirement(
     source=[SRC_SPEC, SRC_INCOSE],
     status="implemented",
     realized_by=[PR_INITIAL],
-    evidence=[EVIDENCE_VALIDATE],
+    evidence=[EVIDENCE_VALIDATE, EVIDENCE_PROPERTIES],
     acceptance_criteria=[
         "Goal に到達できない FR は structure.orphan_fr として報告される",
         "孤立は FR と QR で別のコードとして報告される",
@@ -565,7 +574,7 @@ FR_WAIVER = FunctionalRequirement(
     source=[SRC_OWNER, ISSUE_WAIVER],
     status="implemented",
     realized_by=[PR_WAIVER],
-    evidence=[EVIDENCE_WAIVER],
+    evidence=[EVIDENCE_WAIVER, EVIDENCE_PROPERTIES],
     acceptance_criteria=[
         "理由の無い抑制は層1 のエラーになる",
         "error の抑制は層1 のエラーになる",
@@ -597,7 +606,7 @@ FR_IMPACT = FunctionalRequirement(
     source=[SRC_SPEC, ISSUE_IMPACT],
     status="implemented",
     realized_by=[PR_INITIAL, PR_IMPACT],
-    evidence=[EVIDENCE_EXPLAIN, EVIDENCE_SITE_JS],
+    evidence=[EVIDENCE_EXPLAIN, EVIDENCE_SITE_JS, EVIDENCE_PROPERTIES],
     acceptance_criteria=[
         "辿るエッジ種別を --edges で限定できる",
         "探索の深さを --depth で打ち切れる",
@@ -628,7 +637,7 @@ FR_PLAN = FunctionalRequirement(
     source=[SRC_SPEC],
     status="implemented",
     realized_by=[PR_INITIAL],
-    evidence=[EVIDENCE_EXPLAIN],
+    evidence=[EVIDENCE_EXPLAIN, EVIDENCE_PROPERTIES],
     acceptance_criteria=[
         "定義の並べ替えだけの変更は差分として出ない (出所は比較対象に含めない)",
         "比較先のリビジョンを --rev で指定できる",

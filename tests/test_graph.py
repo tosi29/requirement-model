@@ -58,6 +58,22 @@ def test_cycles_are_detected_per_edge_type():
     assert graph.cycles(("motivates",)) == []
 
 
+def test_cycle_starts_at_its_first_node_regardless_of_entry():
+    # Goal-0 から入ると探索は Goal-2 → Goal-1 の順に閉路を辿るが、書き出しと
+    # 報告先は入口に依らず、閉路の中で最も前のノード (Goal-1) から始める。
+    alone = build(
+        goal("Goal-1", refines=["Goal-2"]), goal("Goal-2", refines=["Goal-1"])
+    )
+    entered = build(
+        goal("Goal-0", refines=["Goal-2"]),
+        goal("Goal-1", refines=["Goal-2"]),
+        goal("Goal-2", refines=["Goal-1"]),
+    )
+    expected = [["Goal-1", "Goal-2", "Goal-1"]]
+    assert alone.cycles(("refines",)) == expected
+    assert entered.cycles(("refines",)) == expected
+
+
 def test_json_round_trip_is_stable():
     graph = chain()
     text = graph.to_json()

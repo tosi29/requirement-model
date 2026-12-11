@@ -1002,6 +1002,12 @@ $ uv run --locked ruff format --check
 $ npm run typecheck:py
 ```
 
+`tests/test_properties.py` は Hypothesis によるプロパティベーステストで、ランダムに
+生成した要求グラフについて、構造検証・構造 diff・影響範囲・抑制が満たすべき性質
+(宣言順に依らない、影響範囲が対称である、など) を検査する。既定の試行回数は CI 向けに
+抑えてあり、`uv run --locked pytest tests/test_properties.py --hypothesis-profile=thorough`
+で深く探索できる。
+
 lint と整形は ruff、型検査は pyright が担う。pyright の本体は Node 製なので npm 側
 (`package-lock.json`) で固定し、型の解決には `uv sync` が作る `.venv` を使う。
 

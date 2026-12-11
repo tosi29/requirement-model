@@ -204,8 +204,17 @@ class RequirementGraph:
         return seen
 
     def cycles(self, names: Iterable[str]) -> list[list[str]]:
-        """指定エッジ型だけを見たときの閉路を列挙する。"""
+        """指定エッジ型だけを見たときの閉路を列挙する。
+
+        すべての閉路を列挙するのではなく、深さ優先探索の後退辺ごとに 1 つ返す。
+        閉路を含む強連結成分には、その成分の中の閉路が必ず 1 つ以上含まれる。
+
+        各閉路は ``ordered_nodes()`` で最も前のノードから始める。探索の入口は
+        無関係なエッジの増減でも変わるので、入口から書くと同じ閉路の書き出し
+        (と、それを報告するノード) が揺れてしまう。
+        """
         allowed = set(names)
+        order = {node.id: index for index, node in enumerate(self.ordered_nodes())}
         color: dict[str, int] = {}
         stack: list[str] = []
         found: list[list[str]] = []
@@ -221,7 +230,9 @@ class RequirementGraph:
                 if state == 0:
                     visit(target)
                 elif state == 1:
-                    cycle = stack[stack.index(target) :] + [target]
+                    path = stack[stack.index(target) :]
+                    start = min(range(len(path)), key=lambda i: order[path[i]])
+                    cycle = path[start:] + path[:start] + [path[start]]
                     if cycle not in found:
                         found.append(cycle)
             stack.pop()

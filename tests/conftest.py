@@ -2,6 +2,8 @@
 
 from __future__ import annotations
 
+from hypothesis import settings
+
 from reqmodel import (
     Constraint,
     FunctionalRequirement,
@@ -11,6 +13,13 @@ from reqmodel import (
     Reference,
     RequirementGraph,
 )
+
+# プロパティベーステスト (tests/test_properties.py) の試行回数。既定は CI 向けに
+# 抑え、`pytest --hypothesis-profile=thorough` で手元から深く探索できるようにする。
+# deadline は CI の負荷で揺れる実行時間を失敗にしないため外す。
+settings.register_profile("default", max_examples=100, deadline=None)
+settings.register_profile("thorough", max_examples=2000, deadline=None)
+settings.load_profile("default")
 
 
 def source(node_id: str = "S-1", **kwargs) -> Reference:

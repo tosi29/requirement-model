@@ -12,6 +12,7 @@ dependencies = ["pydantic>=2.6"]
 
 [project.optional-dependencies]
 dev = [
+    "hypothesis>=6",
     "pytest>=8",
     "ruff>=0.17.4",
 ]

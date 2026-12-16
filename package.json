@@ -15,12 +15,12 @@
     "fix:js": "biome check --write"
   },
   "devDependencies": {
-    "@biomejs/biome": "2.6.8",
-    "@types/node": "^26.6.6",
+    "@biomejs/biome": "2.6.11",
+    "@types/node": "^26.6.12",
     "esbuild": "^0.28.2",
     "happy-dom": "^21.0.4",
     "pyright": "^1.1.414",
-    "tsx": "^4.23.15",
+    "tsx": "^4.23.16",
     "typescript": "^7.0.2"
   }
 }
